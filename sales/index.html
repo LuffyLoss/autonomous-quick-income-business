@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Day Reply</title>
+<meta name="claude:search" content="A sales page for a small-business enquiry automation service. Visitors type in their own business name and a customer's request, and see the four emails the automation would send. Pink, plum and tomato landing page with a live inbox demo, price and common questions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc4d3,#35102a);--ink:light-dark(#35102a,#ffe6ec);--card:light-dark(#fff,#4a1a3c);--plum:light-dark(#35102a,#1f0818);--hot:#e23a1e;--line:light-dark(#35102a33,#ffe6ec33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px max(5vw,16px)}nav b{font-size:20px;margin-right:auto}
+a{color:inherit}nav a{padding:10px 0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 20px}h3{margin:0 0 6px;font-size:20px}p{margin:0 0 12px;max-width:62ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--card);border-radius:20px;overflow:hidden;margin-top:26px}
+.demo form{padding:24px;border-right:1px solid var(--line);display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px;font-size:15px}input{font:inherit;font-size:16px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.mail{padding:24px;display:flex;flex-direction:column;gap:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button{font:inherit;font-size:15px;line-height:1.2;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer;padding:6px}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+#sub{font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}#from{font-size:15px;opacity:.8;overflow-wrap:anywhere}#body{white-space:pre-line;overflow-wrap:anywhere;min-height:230px}
+.dark{background:var(--plum);color:#ffe6ec}.price{font-size:clamp(52px,8vw,84px);line-height:1;font-weight:700}
+.cta{display:inline-block;background:var(--hot);color:#fff;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:700}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}small{font-size:14px}
+@media(max-width:640px){.demo{grid-template-columns:minmax(0,1fr)}.demo form{border-right:0;border-bottom:1px solid var(--line)}.tabs{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<nav><b>Same Day Reply</b><a href="#price">Price</a><a href="#questions">Questions</a></nav>
+<main><section class="band" style="padding-top:20px"><div class="in">
+<h1>Every enquiry answered, even while you're with a customer</h1>
+<p>We set up an enquiry form that replies by email straight away, follows up once, reminds people about their booking and asks for a review. Put your own business in and see the emails.</p>
+<div class="demo"><form id="f">
+<label>Your business<input id="biz" value="Rosa's Hair Studio" maxlength="50"></label>
+<label>Customer's name<input id="name" value="Ana" maxlength="40"></label>
+<label>What they want<input id="service" value="a cut and colour" maxlength="60"></label>
+<label>Day they asked for<input id="day" value="Friday afternoon" maxlength="40"></label>
+<small>Sample details. This demo shows the wording and doesn't send anything.</small></form>
+<div class="mail"><div class="tabs" id="tabs"></div><div><div id="sub"></div><div id="from"></div></div><div id="body" aria-live="polite"></div></div></div>
+</div></section>
+<section class="band dark"><div class="in"><h2>You do one thing: agree the time</h2><div class="two">
+<div><h3>What runs without you</h3><ul><li>An email reply when the form is sent</li><li>One follow-up if nobody has booked after a day</li><li>A reminder the day before the visit</li><li>A review request after it, sent to every customer</li></ul></div>
+<div><h3>What stays with you</h3><ul><li>Confirming the time and marking it booked in the sheet</li><li>Answering replies, which come to your normal inbox</li><li>Changing any wording before we switch it on</li></ul></div></div></div></section>
+<section class="band" id="price"><div class="in two"><div><div class="price">$99</div><p>One-time setup for the first five businesses. No monthly fee is required.</p><p id="contact"></p></div>
+<div><h3>Included</h3><ul><li>Form, enquiry sheet and all four emails in your wording</li><li>Setup in your own Google account, so the customer list is yours</li><li>A test run with you before it goes live</li><li>14 days of fixes and wording changes</li></ul></div></div></section>
+<section class="band dark" id="questions"><div class="in"><h2>Questions owners ask</h2><div class="two">
+<div><h3>Do I need a new website?</h3><p>No. The form is a link you can put on your website, Instagram, Facebook or Google profile.</p></div>
+<div><h3>Does it answer calls or WhatsApp?</h3><p>No. It handles enquiries sent through the form, by email.</p></div>
+<div><h3>Is there a limit?</h3><p>Google caps how many emails an account can send this way each day. It suits a small business, not bulk mail.</p></div>
+<div><h3>What if I stop working with you?</h3><p>It keeps running in your account. You can switch it off there at any time.</p></div></div></div></section></main>
+<footer class="band"><div class="in"><small>Same Day Reply. Enquiry automation for small businesses.</small></div></footer>
+<script>{
+const CONTACT=''; // the approved contact email goes here
+const $=i=>document.getElementById(i),ids=['biz','name','service','day'];let k=0;
+const T=[['Straight away',v=>['We got your enquiry',`Thanks for asking about ${v.service}. We have your request${v.day?' for '+v.day:''} and will confirm a time with you shortly.\n\nIf anything changes, just reply to this email.`]],
+['A day later',v=>[`Still interested in ${v.service}?`,`You asked us about ${v.service} and we don't want to leave you waiting. Would you still like to book?\n\nReply with a day that suits you. If you no longer need it, ignore this and we won't chase again.`]],
+['Day before',v=>['See you tomorrow',`A quick reminder of your ${v.service.replace(/^an? /i,'')} booking tomorrow, at the time you agreed.\n\nNeed to move it? Reply to this email and we'll find another time.`]],
+['After visit',v=>['How did we do?',`Thank you for visiting us for ${v.service}. If you have a minute, an honest review helps other people find us:\n(your review link)`]]];
+$('tabs').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}">${t[0]}</button>`).join('');
+const draw=()=>{const v={};ids.forEach(i=>v[i]=$(i).value.trim());v.biz=v.biz||'Your business';v.service=v.service||'your service';
+const m=T[k][1](v);$('sub').textContent=m[0]+' | '+v.biz;$('from').textContent='From '+v.biz;$('body').textContent=`Hi ${v.name||'there'},\n\n${m[1]}\n\n${v.biz}`;
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;draw()}};
+$('f').oninput=draw;$('f').onsubmit=e=>e.preventDefault();
+if(CONTACT){const a=document.createElement('a');a.className='cta';a.href='mailto:'+CONTACT;a.textContent='Email '+CONTACT;$('contact').append(a)}else $('contact').textContent='Contact address to be added before this page is shared.';
+draw();
+const s=()=>({k,v:ids.map(i=>$(i).value)}),start=d=>{if(d&&d.v){ids.forEach((i,n)=>$(i).value=d.v[n]);k=d.k;draw()}},h=window.claude?.hot;
+h?.snapshot?.(s);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>

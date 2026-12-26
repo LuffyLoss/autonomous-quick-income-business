@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner approval desk</title>
+<meta name="claude:search" content="A private approval desk for launching a small automation service. The owner fills in launch details, approves or changes each decision, copies the answers back to the chat, and copies outreach messages. White page with one yellow slab and a 20-day plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f3f5f6);--line:light-dark(#10141826,#ffffff2e);--soft:light-dark(#f2f3f4,#1b2127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.y{background:#ffd84a;color:#101418}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}h2{font-size:28px;line-height:1.15;margin:0 0 16px}h3{font-size:17px;margin:0 0 2px}p{margin:0 0 10px;max-width:66ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.row p{margin:0}
+.seg{display:flex;gap:6px}button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.main{background:#101418;color:#fff;border-color:#101418}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-bottom:20px}label{display:grid;gap:4px;font-size:15px;font-weight:700}input{font:inherit;font-size:16px;height:46px;padding:0 12px;border:1.5px solid #10141880;border-radius:8px;background:#fff;color:#101418;width:100%}
+.m{background:var(--soft);border-radius:12px;padding:18px;margin-bottom:14px}.m pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 14px}
+.d{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}.d b{font-size:18px}
+@media(max-width:560px){.row,.d{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band y"><div class="in"><h1>Five answers, then we can start selling</h1><p>Aim: one $99 setup sold within 20 days. That is a target, not a promise. It depends on real owners saying yes.</p>
+<div class="f"><label>City and country to sell in<input id="city"></label><label>Contact email customers will see<input id="mail" type="email"></label><label>How you can receive money<input id="pay" placeholder="PayPal, Wise, bank transfer"></label><label>Kinds of business you know people in<input id="know" placeholder="Salons, clinics, repair shops"></label><label>Messages you can send a day<input id="n" inputmode="numeric" value="10"></label></div>
+<button class="main" id="copy">Copy my answers for Claude</button> <span id="ok" role="status"></span></div></header>
+<main><section class="band"><div class="in"><h2>Approve or change</h2><div id="list"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Messages ready to send</h2><p>Send these one at a time, from your own account, to businesses that publish a contact address. Change the words in capitals. Stop if someone says no.</p><div id="msgs"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>The 20 days</h2><div id="plan"></div></div></section>
+<section class="band y"><div class="in"><h2>Who does what</h2><p><b>Claude, in the chat:</b> researches businesses, writes each message, drafts answers to replies, prepares each customer's setup and fixes problems.</p><p><b>You:</b> approve, send the messages, speak to customers, receive the money, and handle any tax or registration rules where you live.</p><p style="margin:0">If a business replies, paste the reply in the chat before you answer it.</p></div></section></main>
+<script>{
+const $=i=>document.getElementById(i),F=['city','mail','pay','know','n'];
+const D=[['name','Working name: Same Day Reply','Not checked for trademarks or an available web address yet.'],['offer','Offer: automatic enquiry replies by email','Form, instant reply, one follow-up, booking reminder and review request.'],['price','Price: $99 once, for the first five customers','Half before setup and half after the test run. Raise it once you have real results to show.'],['page','Share the sales page publicly','Only after your contact email is on it. You switch sharing on yourself.'],['msg','Use the first message below','You send it. Claude tailors it for each business.']];
+const M=[['First message','Subject: Enquiries at BUSINESS NAME\n\nHi OWNER NAME,\n\nI set up a simple form for small businesses that answers new enquiries by email straight away, follows up once and reminds people the day before they come in.\n\nYou can type your own business name into this demo and see the emails:\nPAGE LINK\n\nI\'m new and taking on my first five businesses at $99, one-time. Would this be useful for you?\n\nYOUR NAME\nIf not, tell me and I won\'t write again.'],
+['One follow-up, three or four days later','Hi OWNER NAME,\n\nChecking once in case my note got buried. The demo takes about a minute:\nPAGE LINK\n\nIf enquiries are already handled, no reply needed and I won\'t write again.\n\nYOUR NAME'],
+['When they say yes','Great. To set it up I need:\n1. The services to list on the form\n2. The email address that should receive replies\n3. Your Google review link, if you want review requests\n4. Any wording you want changed\n\nIt is $49.50 to start and $49.50 after we test it together. It is installed in your own Google account while we are on a call, so you never send me a password.\n\nWhich day suits you?']];
+const P=[['Days 1 to 2','Send the five answers. Install the automation in your own Google account and send yourself a test enquiry.'],['Days 3 to 4','Add your contact email, share the page, and get a researched list of the first 30 businesses.'],['Days 5 to 10','Send your daily messages, starting with people you know. Bring every reply to the chat.'],['Days 11 to 16','Send the one follow-up. Set up anyone who said yes, and test it with them.'],['Days 17 to 20','Collect the final payment. If nobody has bought, change the business type or the offer using what people told you.']];
+let S={};
+$('list').innerHTML=D.map(d=>`<div class="row"><div><h3>${d[1]}</h3><p>${d[2]}</p></div><div class="seg" data-k="${d[0]}"><button data-v="Approve">Approve</button><button data-v="Change">Change</button></div></div>`).join('');
+$('msgs').innerHTML=M.map((m,i)=>`<div class="m"><h3>${m[0]}</h3><pre>${m[1]}</pre><button data-m="${i}">Copy</button></div>`).join('');
+$('plan').innerHTML=P.map(p=>`<div class="d"><b>${p[0]}</b><div>${p[1]}</div></div>`).join('');
+const draw=()=>document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]===b.dataset.v));
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){S[b.parentNode.dataset.k]=b.dataset.v;draw()}};
+const cp=async(t,done,box)=>{try{await navigator.clipboard.writeText(t);done()}catch{box()}};
+$('msgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pre=b.previousElementSibling;cp(M[+b.dataset.m][1],()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{getSelection().selectAllChildren(pre);b.textContent='Text selected, copy it now'})};
+$('copy').onclick=()=>{const L=['City and country','Contact email','Payment method','Businesses I know','Messages a day'];const t=['My launch answers',...F.map((i,n)=>L[n]+': '+($(i).value.trim()||'not answered')),...D.map(d=>d[1]+' -> '+(S[d[0]]||'not decided'))].join('\n');
+cp(t,()=>$('ok').textContent='Copied. Paste it in the chat.',()=>$('ok').textContent='Copying was blocked. Type your answers in the chat instead.')};
+draw();const h=window.claude?.hot,start=d=>{if(d&&d.f){F.forEach((i,n)=>$(i).value=d.f[n]);S=d.S||{};draw()}};
+h?.snapshot?.(()=>({S,f:F.map(i=>$(i).value)}));h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cafe website sample</title>
+<meta name="claude:search" content="A sample one-page website for an invented neighbourhood cafe, used to show cafe and restaurant owners what they could have. It has a menu with sections, opening hours with an open-now line, location and contact details. Blue and apricot with a large illustrated coffee cup.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a2233);--ink:light-dark(#0c2c42,#eaf4fb);--line:light-dark(#0c2c4226,#eaf4fb2e);--sky:light-dark(#ffb98a,#7c3f22);--blue:light-dark(#0d4f7a,#07304b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.p{padding-inline:max(5vw,16px)}.in{max-width:1140px;margin:auto}
+#note{background:var(--ink);color:var(--bg);font-size:14px;padding-block:8px}
+.hero{background:var(--sky);overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:end}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}nav b{font:800 22px Gabarito,sans-serif;margin-right:auto}a{color:inherit}nav a{padding:10px 0}
+.t{padding-block:clamp(20px,5vw,70px)}h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(36px,5.4vw,52px);margin-bottom:14px}h2{font-size:clamp(30px,4vw,42px);margin-bottom:20px}h3{font-size:23px;margin-bottom:8px}p{margin:0 0 16px;max-width:56ch}
+.b{display:inline-block;background:var(--blue);color:#fff;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none}
+#open{font-weight:700}svg{display:block;width:100%;height:auto}
+section{padding-block:clamp(34px,5vw,70px)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px}
+.i{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.i small{display:block;font-size:15px;opacity:.8}.i b{white-space:nowrap}
+.v{background:var(--blue);color:#fff;--line:#ffffff38}.today{font-weight:700;color:#ffc79f}
+:focus-visible{outline:3px solid #ff7a3c;outline-offset:3px}@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.t{padding-bottom:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div id="note" class="p"><div class="in" id="noteText"></div></div>
+<header class="hero p"><nav class="in" style="display:flex"><b data-t="name"></b><a href="#menu">Menu</a><a href="#visit">Visit</a></nav><div class="in"><div class="t"><h1 data-t="headline"></h1><p data-t="intro"></p><p id="open"></p><a class="b" href="#menu">See the menu</a></div>
+<svg viewBox="0 0 560 420" role="img" aria-label="A cup of coffee and a croissant on a blue table">
+<circle cx="430" cy="110" r="70" fill="#fff" opacity=".45"/><rect y="330" width="1200" x="-300" height="90" fill="#0d4f7a"/><rect y="330" x="-300" width="1200" height="10" fill="#2f7fb0"/>
+<path d="M215 120c-26-26 22-40 0-74M275 120c-26-26 22-40 0-74" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="250" cy="336" rx="175" ry="17" fill="#083753"/><ellipse cx="245" cy="326" rx="165" ry="17" fill="#fff"/><ellipse cx="245" cy="322" rx="110" ry="9" fill="#d5e5ef"/>
+<path d="M362 188c70-14 76 92-22 88" fill="none" stroke="#e6f0f6" stroke-width="20"/><path d="M120 155h250c0 95-38 165-90 165h-70c-52 0-90-70-90-165z" fill="#fff"/><path d="M370 155c0 95-38 165-90 165h-34c60-10 84-80 88-165z" fill="#d5e5ef"/><ellipse cx="245" cy="155" rx="125" ry="22" fill="#e6f0f6"/><ellipse cx="245" cy="158" rx="110" ry="16" fill="#6b3a1e"/><path d="M200 158q45-16 90 0q-45 14-90 0z" fill="#f3d3b0"/>
+<path d="M395 326c-6-50 40-86 88-80 42 4 72 38 70 80-22-22-46-30-76-28-34 0-58 10-82 28z" fill="#e58a35"/><path d="M432 262l14 38M474 246l2 50M516 258l-12 42" stroke="#a9551a" stroke-width="7" stroke-linecap="round"/><path d="M405 298c8-26 34-44 66-43" fill="none" stroke="#ffc987" stroke-width="7" stroke-linecap="round"/>
+</svg></div></header>
+<main><section class="p" id="menu"><div class="in"><h2>Menu</h2><div class="g" id="m"></div></div></section>
+<section class="p v" id="visit"><div class="in"><h2>Come by</h2><div class="g"><div><h3>Opening hours</h3><div id="h"></div></div><div><h3>Find us</h3><p data-t="address"></p><p><a id="map">Open in Google Maps</a></p><h3>Call or write</h3><p id="c"></p></div></div></div></section></main>
+<script>{
+/* Change only this block for each cafe. Use facts the cafe has published, never guesses. */
+const CAFE={concept:true,sample:true,name:'Blue Table Cafe',headline:'Good coffee, warm pastry, a seat by the window',intro:'A small neighbourhood cafe with breakfast all day and lunch from noon.',
+address:'12 Sample Street, Your City',phone:'555-0142',email:'hello@example.com',
+hours:[null,['08:00','17:00'],['08:00','17:00'],['08:00','17:00'],['08:00','19:00'],['09:00','19:00'],['09:00','15:00']], // Monday first, null = closed
+menu:{Coffee:[['Espresso','','2.50'],['Flat white','Double shot, steamed milk','3.80'],['Iced latte','','4.20']],Breakfast:[['Butter croissant','Baked each morning','3.00'],['Eggs on toast','Two eggs, sourdough','7.50'],['Granola bowl','Yoghurt, fruit, honey','6.80']],Lunch:[['Soup of the day','With bread','6.50'],['Chicken sandwich','Pickles, mustard mayo','8.90'],['Tomato tart','Side salad','8.40']]}};
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=CAFE[e.dataset.t]);
+if(CAFE.concept)$('noteText').textContent=CAFE.sample?'Sample website. The cafe, menu and contact details are invented.':'Website concept prepared for '+CAFE.name+'. This is not its official website.';else $('note').remove();
+for(const [k,v] of Object.entries(CAFE.menu)){const d=el('div');d.append(el('h3',k));v.forEach(([n,s,p])=>{const r=el('div',null,'i'),l=el('div',n);if(s)l.append(el('small',s));r.append(l,el('b',p));d.append(r)});$('m').append(d)}
+const now=new Date(),t=(now.getDay()+6)%7,hm=now.toTimeString().slice(0,5),h=CAFE.hours[t];
+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach((d,i)=>{const r=el('div',null,'i'+(i===t?' today':''));r.append(el('span',d),el('span',CAFE.hours[i]?CAFE.hours[i].join(' to '):'Closed'));$('h').append(r)});
+$('open').textContent=!h?'Closed today':hm<h[0]?'Opens today at '+h[0]:hm<h[1]?'Open now until '+h[1]:'Closed for today';
+$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CAFE.name+' '+CAFE.address);
+[['tel:',CAFE.phone],['mailto:',CAFE.email]].filter(x=>x[1]).forEach(([p,v],i)=>{if(i)$('c').append(el('br'));const a=el('a',v);a.href=p+v;$('c').append(a)});
+}</script></body></html>
