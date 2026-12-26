@@ -11,9 +11,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Figtree,s
 #note{background:var(--ink);color:var(--bg);font-size:14px;padding-block:8px}
 .hero{background:var(--sky);overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:end}
 nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}nav b{font:800 22px Gabarito,sans-serif;margin-right:auto}a{color:inherit}nav a{padding:10px 0}
-.t{padding-block:clamp(20px,5vw,70px)}h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(36px,5.4vw,52px);margin-bottom:14px}h2{font-size:clamp(30px,4vw,42px);margin-bottom:20px}h3{font-size:23px;margin-bottom:8px}p{margin:0 0 16px;max-width:56ch}
+.t{padding-block:clamp(20px,5vw,70px) min(14vw,180px);position:relative}h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(36px,5.4vw,52px);margin-bottom:14px}h2{font-size:clamp(30px,4vw,42px);margin-bottom:20px}h3{font-size:23px;margin-bottom:8px}p{margin:0 0 16px;max-width:56ch}
 .b{display:inline-block;background:var(--blue);color:#fff;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none}
-#open{font-weight:700}svg{display:block;width:100%;height:auto}
+#open{font-weight:700}.hero nav.in{align-items:center}svg{overflow:visible;display:block;width:100%;height:auto}
 section{padding-block:clamp(34px,5vw,70px)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px}
 .i{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.i small{display:block;font-size:15px;opacity:.8}.i b{white-space:nowrap}
 .v{background:var(--blue);color:#fff;--line:#ffffff38}.today{font-weight:700;color:#ffc79f}
@@ -21,7 +21,7 @@ section{padding-block:clamp(34px,5vw,70px)}.g{display:grid;grid-template-columns
 </style></head><body><div id="note" class="p"><div class="in" id="noteText"></div></div>
 <header class="hero p"><nav class="in" style="display:flex"><b data-t="name"></b><a href="#menu">Menu</a><a href="#visit">Visit</a></nav><div class="in"><div class="t"><h1 data-t="headline"></h1><p data-t="intro"></p><p id="open"></p><a class="b" href="#menu">See the menu</a></div>
 <svg viewBox="0 0 560 420" role="img" aria-label="A cup of coffee and a croissant on a blue table">
-<circle cx="430" cy="110" r="70" fill="#fff" opacity=".45"/><rect y="330" width="1200" x="-300" height="90" fill="#0d4f7a"/><rect y="330" x="-300" width="1200" height="10" fill="#2f7fb0"/>
+<circle cx="430" cy="110" r="70" fill="#fff" opacity=".45"/><rect y="330" width="2400" x="-900" height="90" fill="#0d4f7a"/><rect y="330" x="-900" width="2400" height="10" fill="#2f7fb0"/>
 <path d="M215 120c-26-26 22-40 0-74M275 120c-26-26 22-40 0-74" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
 <ellipse cx="250" cy="336" rx="175" ry="17" fill="#083753"/><ellipse cx="245" cy="326" rx="165" ry="17" fill="#fff"/><ellipse cx="245" cy="322" rx="110" ry="9" fill="#d5e5ef"/>
 <path d="M362 188c70-14 76 92-22 88" fill="none" stroke="#e6f0f6" stroke-width="20"/><path d="M120 155h250c0 95-38 165-90 165h-70c-52 0-90-70-90-165z" fill="#fff"/><path d="M370 155c0 95-38 165-90 165h-34c60-10 84-80 88-165z" fill="#d5e5ef"/><ellipse cx="245" cy="155" rx="125" ry="22" fill="#e6f0f6"/><ellipse cx="245" cy="158" rx="110" ry="16" fill="#6b3a1e"/><path d="M200 158q45-16 90 0q-45 14-90 0z" fill="#f3d3b0"/>
